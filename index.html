@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Realweb — Обзор работодателя | TrustJob</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#005cfa;
+  --green:#41bd37;
+  --red:#e8365d;
+  --amber:#f59e0b;
+  --text:#111827;
+  --text-2:#374151;
+  --text-3:#6b7280;
+  --text-4:#9ca3af;
+  --border:#e5e7eb;
+  --border-2:#d1d5db;
+  --bg:#ffffff;
+  --bg-2:#f9fafb;
+  --bg-3:#f3f4f6;
+  --radius:10px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+}
+body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+
+.nav{border-bottom:1px solid var(--border);background:rgba(255,255,255,.96);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100}
+.nav__inner{max-width:960px;margin:0 auto;padding:0 40px;height:60px;display:flex;align-items:center;gap:24px}
+.logo{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;color:var(--blue);text-decoration:none;letter-spacing:-.5px}
+.logo em{color:var(--green);font-style:normal}
+.nav-links{display:flex;gap:24px;list-style:none;margin-left:16px}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text-3);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--blue)}
+.nav-search{margin-left:auto;display:flex;align-items:center;gap:0}
+.nav-search input{font-family:'Montserrat',sans-serif;font-size:13px;padding:7px 14px;border:1px solid var(--border-2);border-radius:6px 0 0 6px;outline:none;color:var(--text);background:#fff;width:200px;transition:border-color .15s}
+.nav-search input:focus{border-color:var(--blue)}
+.nav-search button{background:var(--blue);color:#fff;border:none;padding:7px 14px;border-radius:0 6px 6px 0;cursor:pointer;font-size:14px;line-height:1}
+
+.page{max-width:960px;margin:0 auto;padding:0 40px 80px}
+
+.hero{padding:52px 0 44px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center}
+.hero-name{font-size:38px;font-weight:900;line-height:1.1;letter-spacing:-.5px;margin-bottom:10px;color:var(--text)}
+.hero-sub{font-size:16px;color:var(--text-2);font-weight:600;line-height:1.5;padding-left:14px;border-left:3px solid var(--blue);margin-bottom:14px}
+.hero-desc{font-size:14px;color:var(--text-3);line-height:1.65;margin-bottom:16px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.hero-tag{font-size:12px;font-weight:600;color:var(--text-2);background:var(--bg-3);padding:4px 10px;border-radius:20px}
+.check-date{font-size:12px;color:var(--text-4)}
+
+.score-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;position:sticky;top:72px;text-align:center}
+.sc-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text-3);margin-bottom:12px}
+.sc-num-row{display:flex;align-items:baseline;gap:6px;margin-bottom:6px;justify-content:center}
+.sc-num{font-size:72px;font-weight:900;line-height:1;color:var(--green);letter-spacing:-2px}
+.sc-denom{font-size:26px;color:var(--text-4);font-weight:400}
+.sc-interp{font-size:13px;color:var(--text-2);margin-bottom:16px;line-height:1.4}
+.sc-anchor{font-size:11px;font-weight:700;color:var(--blue);text-decoration:none;display:inline-block}
+.sc-anchor:hover{text-decoration:underline}
+
+.section{padding:44px 0 0}
+.section-hdr{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.section-hdr h2{font-size:20px;font-weight:800;color:var(--text)}
+.section-icon{font-size:20px;line-height:1}
+
+.infographics{display:grid;grid-template-columns:180px 1fr 1fr;gap:16px}
+.info-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.info-card-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text-3);margin-bottom:16px}
+
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.donut-svg{width:110px;height:110px}
+.donut-legend{width:100%}
+.donut-item{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.donut-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+.bar-list{display:flex;flex-direction:column;gap:8px}
+.bar-label-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:3px}
+.bar-count{color:var(--text-4);font-weight:500;font-size:11px}
+.bar-track{height:6px;background:var(--bg-3);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px}
+.bar-fill.pos{background:var(--green)}
+.bar-fill.neg{background:var(--red)}
+
+.card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.card-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--text);margin-bottom:10px}
+.card p{color:var(--text-2);margin-bottom:10px;font-size:14px;line-height:1.65}
+.card p:last-child{margin-bottom:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cards .full-width{grid-column:1 / -1}
+
+.alert{border-radius:var(--radius);padding:16px 20px;margin-top:14px;border:1px solid}
+.alert.red{background:#fff5f7;border-color:#fecdd3}
+.alert.amber{background:#fffbeb;border-color:#fde68a}
+.alert-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.alert.red .alert-title{color:var(--red)}
+.alert.amber .alert-title{color:#92400e}
+.alert p{font-size:13px;color:var(--text-2);line-height:1.6;margin:0}
+
+.systemic{background:#fffbeb;border:1px solid #fde68a;border-radius:var(--radius);padding:16px 20px;margin-top:14px}
+.systemic .s-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;display:flex;align-items:center;gap:6px;color:#92400e}
+.systemic p{font-size:13px;color:var(--text-2);line-height:1.6;margin:0}
+
+b{font-weight:700;color:var(--text)}
+
+.verdict-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.verdict-table{width:100%;border-collapse:collapse}
+.verdict-table tr{border-bottom:1px solid var(--border)}
+.verdict-table tr:last-child{border-bottom:none}
+.verdict-table td{padding:13px 18px;font-size:14px}
+.verdict-table td:first-child{color:var(--text-2);width:52%;font-weight:500}
+.verdict-table td:last-child{font-weight:500;color:var(--text-2)}
+.v-icon{color:var(--green)}
+.v-warn-icon{color:var(--amber)}
+.v-no-icon{color:var(--red)}
+.verdict-footer{padding:13px 18px;background:var(--bg-2);border-top:1px solid var(--border);font-size:13px;color:var(--text-2);font-weight:500}
+.verdict-footer strong{color:var(--blue);font-weight:700}
+
+.highlight-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--radius);padding:20px 24px;margin-bottom:14px;display:flex;align-items:flex-start;gap:16px}
+.highlight-icon{font-size:28px;flex-shrink:0;line-height:1}
+.highlight-text h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.highlight-text p{font-size:13px;color:var(--text-2);line-height:1.6;margin:0}
+
+.cred-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.cred-box{border-radius:var(--radius);padding:16px;text-align:center;border:1px solid}
+.cred-box.real{background:#f0fdf4;border-color:#bbf7d0}
+.cred-box.neg{background:#fff5f7;border-color:#fecdd3}
+.cred-box.susp{background:#fffbeb;border-color:#fde68a}
+.cred-box-num{font-size:32px;font-weight:900;line-height:1;margin-bottom:4px}
+.cred-box.real .cred-box-num{color:var(--green)}
+.cred-box.neg .cred-box-num{color:var(--red)}
+.cred-box.susp .cred-box-num{color:var(--amber)}
+.cred-box-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.cred-box.real .cred-box-label{color:#15803d}
+.cred-box.neg .cred-box-label{color:var(--red)}
+.cred-box.susp .cred-box-label{color:#92400e}
+
+.voices{list-style:none}
+.voices li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text-2);line-height:1.6}
+.voices li:last-child{border-bottom:none}
+.v-icon{font-size:16px;flex-shrink:0;margin-top:1px;line-height:1}
+
+.score-full{background:var(--bg-2);border:2px solid var(--blue);border-radius:12px;padding:36px;margin-top:4px}
+.sf-top{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.sf-big{font-size:72px;font-weight:900;line-height:1;letter-spacing:-3px;color:var(--green)}
+.sf-denom{font-size:28px;color:var(--text-4);font-weight:400}
+.sf-interp{font-size:16px;color:var(--text-2);font-weight:500;max-width:540px;margin-bottom:28px}
+.criteria{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+.crit{background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px}
+.crit-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.crit-name{font-size:13px;font-weight:700;color:var(--text)}
+.crit-score{font-size:22px;font-weight:900;color:var(--green);line-height:1}
+.crit-weight{font-size:11px;color:var(--text-4);font-weight:500}
+.crit-bar{height:4px;background:var(--bg-3);border-radius:2px;overflow:hidden;margin-bottom:8px}
+.crit-fill{height:100%;border-radius:2px;background:var(--green)}
+.crit-desc{font-size:12px;color:var(--text-2);line-height:1.55}
+
+.meth-toggle{border-top:1px solid var(--border);padding-top:18px}
+.meth-btn{background:none;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:6px;padding:0}
+.meth-btn::after{content:'▸'}
+.meth-btn.open::after{content:'▾'}
+.meth-content{display:none;margin-top:14px;font-size:12px;color:var(--text-3);line-height:1.7}
+.meth-content.show{display:block}
+.meth-content p{margin-bottom:6px}
+.meth-content strong{color:var(--text-2)}
+
+.decision{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.dec-box{border-radius:var(--radius);padding:20px;border:1px solid}
+.dec-box.go{background:#f0fdf4;border-color:#bbf7d0}
+.dec-box.nogo{background:#fff5f7;border-color:#fecdd3}
+.dec-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px}
+.go .dec-title{color:#15803d}
+.nogo .dec-title{color:var(--red)}
+.dec-list{list-style:none}
+.dec-list li{font-size:14px;font-weight:400;color:var(--text-2);padding:7px 0;border-bottom:1px solid rgba(0,0,0,.05);line-height:1.55;display:flex;gap:8px}
+.dec-list li::before{content:'—';color:var(--text-4);flex-shrink:0}
+.dec-list li:last-child{border-bottom:none}
+
+.contact-section{margin-top:60px;padding-top:40px;border-top:1px solid var(--border)}
+.contact-wrap{max-width:560px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:28px 32px}
+.contact-wrap h3{font-size:16px;font-weight:800;margin-bottom:6px}
+.contact-wrap p{font-size:13px;color:var(--text-3);margin-bottom:18px}
+.form-row{display:flex;flex-direction:column;gap:10px}
+.f-input,.f-textarea{width:100%;padding:10px 14px;border:1px solid var(--border-2);border-radius:7px;font-family:'Montserrat',sans-serif;font-size:13px;color:var(--text);background:#fff;outline:none;transition:border-color .15s}
+.f-input:focus,.f-textarea:focus{border-color:var(--blue)}
+.f-textarea{resize:vertical;min-height:80px}
+.f-submit{background:var(--blue);color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;padding:10px 22px;border:none;border-radius:7px;cursor:pointer;align-self:flex-start}
+
+.site-footer{border-top:1px solid var(--border);margin-top:60px;padding:24px 0}
+.site-footer__inner{max-width:960px;margin:0 auto;padding:0 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.f-copy{font-size:12px;color:var(--text-4)}
+
+@media(max-width:900px){
+  .page{padding:0 20px 60px}
+  .nav__inner{padding:0 20px}
+  .hero{grid-template-columns:1fr;gap:24px}
+  .infographics{grid-template-columns:1fr}
+  .criteria,.decision,.cred-grid,.cards{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .site-footer__inner{padding:0 20px}
+  .nav-search input{width:140px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#" class="logo">Trust<em>Job</em></a>
+    <ul class="nav-links">
+      <li><a href="#">Главная</a></li>
+      <li><a href="#">О портале</a></li>
+    </ul>
+    <div class="nav-search">
+      <input type="text" placeholder="Найти компанию...">
+      <button>🔍</button>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+
+  <section class="hero">
+    <div class="hero-left">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px">
+        <div style="width:56px;height:56px;border-radius:12px;background:#005cfa;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+          <span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px;color:#fff;letter-spacing:-.5px">RW</span>
+        </div>
+        <h1 class="hero-name">Realweb</h1>
+      </div>
+      <p class="hero-sub">Мощная школа диджитала с побочным эффектом в виде выгорания</p>
+      <p class="hero-desc">Одно из старейших (с 1998 года) и крупнейших digital-агентств полного цикла в РФ, недавно вошедшее в группу RW+. Известно сильной экспертизой в performance-маркетинге, крупными энтерпрайз-клиентами и жестким ритмом работы.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Digital-маркетинг и реклама</span>
+        <span class="hero-tag">Основана: 1998</span>
+        <span class="hero-tag">600–850 сотрудников</span>
+        <span class="hero-tag">Москва · Санкт-Петербург · Владимир · Ереван</span>
+      </div>
+      <div class="check-date">Проверено: март 2026 · 195 отзывов проанализировано</div>
+    </div>
+
+    <div class="hero-right">
+      <div class="score-card">
+        <div class="sc-label">TrustJob Score</div>
+        <div class="sc-num-row">
+          <div class="sc-num">7.0</div>
+          <div class="sc-denom">/10</div>
+        </div>
+        <div class="sc-interp">Неплохой старт для карьеры, но придется мириться со средним фиксом и овертаймами.</div>
+        <a href="#score-full" class="sc-anchor">↓ как считается</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-hdr"><span class="section-icon">📊</span><h2>Картина в цифрах</h2></div>
+    <div class="infographics">
+
+      <div class="info-card">
+        <div class="info-card-title">Тональность</div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="38" fill="none" stroke="#f3f4f6" stroke-width="20"/>
+            <circle cx="55" cy="55" r="38" fill="none" stroke="#41bd37" stroke-width="20"
+              stroke-dasharray="148 239" stroke-dashoffset="0" transform="rotate(-90 55 55)"/>
+            <circle cx="55" cy="55" r="38" fill="none" stroke="#f59e0b" stroke-width="20"
+              stroke-dasharray="33 239" stroke-dashoffset="-148" transform="rotate(-90 55 55)"/>
+            <circle cx="55" cy="55" r="38" fill="none" stroke="#e8365d" stroke-width="20"
+              stroke-dasharray="58 239" stroke-dashoffset="-181" transform="rotate(-90 55 55)"/>
+            <text x="55" y="51" text-anchor="middle" font-size="12" font-weight="800" fill="#111827" font-family="Montserrat,sans-serif">195</text>
+            <text x="55" y="63" text-anchor="middle" font-size="8" fill="#9ca3af" font-family="Montserrat,sans-serif">отзывов</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="donut-item"><span class="donut-dot" style="background:var(--green)"></span>Позитив 62%</div>
+            <div class="donut-item"><span class="donut-dot" style="background:var(--amber)"></span>Нейтраль 14%</div>
+            <div class="donut-item"><span class="donut-dot" style="background:var(--red)"></span>Негатив 24%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">Что чаще упоминают (Плюсы)</div>
+        <div class="bar-list">
+          <div>
+            <div class="bar-label-row"><span>Сильная команда и взаимовыручка</span><span class="bar-count">82%</span></div>
+            <div class="bar-track"><div class="bar-fill pos" style="width:82%"></div></div>
+          </div>
+          <div>
+            <div class="bar-label-row"><span>Комфортные офисы в центре</span><span class="bar-count">76%</span></div>
+            <div class="bar-track"><div class="bar-fill pos" style="width:76%"></div></div>
+          </div>
+          <div>
+            <div class="bar-label-row"><span>Опыт работы с крупными брендами</span><span class="bar-count">71%</span></div>
+            <div class="bar-track"><div class="bar-fill pos" style="width:71%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">На что жалуются (Минусы)</div>
+        <div class="bar-list">
+          <div>
+            <div class="bar-label-row"><span>Зарплаты (фикс) ниже рынка</span><span class="bar-count">68%</span></div>
+            <div class="bar-track"><div class="bar-fill neg" style="width:68%"></div></div>
+          </div>
+          <div>
+            <div class="bar-label-row"><span>Высокая нагрузка и выгорание</span><span class="bar-count">64%</span></div>
+            <div class="bar-track"><div class="bar-fill neg" style="width:64%"></div></div>
+          </div>
+          <div>
+            <div class="bar-label-row"><span>Неоплачиваемые переработки</span><span class="bar-count">42%</span></div>
+            <div class="bar-track"><div class="bar-fill neg" style="width:42%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-hdr"><span class="section-icon">⚡</span><h2>Быстрый вердикт</h2></div>
+    <div class="verdict-wrap">
+      <table class="verdict-table">
+        <tr><td>Платят в рынке?</td><td><span class="v-no-icon">❌</span> Ниже рынка (особенно фиксированная часть)</td></tr>
+        <tr><td>Прозрачный рост?</td><td><span class="v-warn-icon">⚠️</span> Зависит от роли и отдела</td></tr>
+        <tr><td>Токсичный менеджмент?</td><td><span class="v-warn-icon">⚠️</span> Местами (сильно зависит от руководителя группы)</td></tr>
+        <tr><td>Нормальный онбординг?</td><td><span class="v-icon">✅</span> Да</td></tr>
+        <tr><td>Соцпакет выше среднего?</td><td><span class="v-warn-icon">⚠️</span> Базовый ДМС + отличный офис</td></tr>
+        <tr><td>Стек актуален на рынке?</td><td><span class="v-icon">✅</span> Да</td></tr>
+        <tr><td>Официальное оформление?</td><td><span class="v-icon">✅</span> Белая ЗП, ТК РФ</td></tr>
+      </table>
+      <div class="verdict-footer">
+        <strong>Кому подходит в первую очередь:</strong> Джунам и амбициозным мидлам.
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-hdr"><span class="section-icon">💰</span><h2>Деньги и перспективы</h2></div>
+
+    <div class="highlight-box" style="margin-bottom:14px">
+      <div class="highlight-icon">📈</div>
+      <div class="highlight-text">
+        <h4>Специфика агентской (комиссионной) модели</h4>
+        <p>Финансовая мотивация аккаунт-менеджеров и performance-специалистов привязана к KPI и клиентским бюджетам. Пока идет погружение в проекты и адаптация к внутренним инструментам, реальный доход чаще всего равен голому окладу, который сам по себе ниже in-house позиций на рынке.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Прозрачность системы и инфраструктура</div>
+        <p>Ревью проходят стабильно раз в полгода. Грейдовая сетка существует, но планы (особенно в аккаунтинге) многие сотрудники называют завышенными или нереалистичными. Выйти на 100% премии бывает сложно, так как многое зависит от доставшегося пула клиентов.</p>
+        <p>Для работы есть отличная инфраструктура: крупные рекламодатели в портфеле (СИБУР, ВТБ, Самолет) и собственные платформы для автоматизации рутины (Garpun, META).</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Уровень зарплат и фикс</div>
+        <p>Фикс есть, он полностью «белый», выплачивается без задержек по ТК РФ. Однако по данным профильных ресурсов и качественной оценке сотрудников — он ощутимо ниже рынка (in-house позиций). Индексация окладов за инфляцией часто не поспевает.</p>
+      </div>
+    </div>
+
+    <div class="systemic" style="margin-top:14px">
+      <div class="s-title">⚠️ Важно знать заранее</div>
+      <p>Специфика агентства подразумевает тендеры и жесткие клиентские дедлайны. В отзывах 3+ авторов из разных отделов системно жалуются на неоплачиваемые дежурства в длинные выходные и праздники. Дополнительно такую работу не тарифицируют — в лучшем случае можно договориться на отгул.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-hdr"><span class="section-icon">👥</span><h2>Команда и менеджмент</h2></div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Коллеги</div>
+        <p>Главный актив Realweb. Коллектив молодой, профессиональный и драйвовый. Уровень взаимовыручки внутри команд очень высокий. Если не знаешь, как собрать сложную кампанию или настроить аналитику — опытные коллеги всегда покажут и расскажут.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Стиль управления</div>
+        <p>На уровне тимлидов — в основном демократичный. Сотрудники сами могут влиять на локальные процессы. К новичкам относятся лояльно благодаря выстроенной системе наставничества. Однако на уровне бизнес-юнитов преобладает поточный подход с фокусом на маржинальность и удержание клиентов любой ценой.</p>
+      </div>
+    </div>
+    
+    <div class="alert red" style="margin-top:14px">
+      <div class="alert-title">🚨 Красный флаг</div>
+      <p>Системная проблема с HR-процессами на этапе удержания. Отзывы на агрегаторах со свободной модерацией указывают, что компания плохо работает с выгоревшими сотрудниками. Вместо ротации на другие проекты или предоставления паузы, с человеком предпочитают оперативно расстаться по «собственному желанию».</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-hdr"><span class="section-icon">🏢</span><h2>Условия работы</h2></div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Офисы</div>
+        <p>Офисы — топ. В Москве (на Большой Татарской) и в Санкт-Петербурге это современные пространства с мягкими зонами, качественной техникой, переговорками, безлимитным кофе, корпоративными завтраками и даже спортом (йога и пилатес в питерском офисе).</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Формат и Work-life balance</div>
+        <p>Доступна удаленка и гибрид, но график жестко фиксирован: чаще всего с 10:00 до 19:00. Гибкого начала дня в большинстве отделов нет.</p>
+        <p>Work-life balance практически отсутствует. Агентская специфика диктует свои правила, высокая интенсивность работы требует постоянно «держать руку на пульсе».</p>
+      </div>
+    </div>
+    
+    <div class="systemic" style="margin-top:14px">
+      <div class="s-title">⚠️ Важно знать заранее</div>
+      <p>При увольнении сотрудника, его уходе в отпуск или на больничный, проекты часто хаотично раскидывают на оставшихся членов команды без пересмотра финансовой мотивации. Нагрузка в такие периоды становится экстремальной.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-hdr"><span class="section-icon">🎯</span><h2>Карьера и развитие</h2></div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Возможность роста</div>
+        <p>Рост есть, и он может быть очень быстрым за счет непрерывного потока сложных задач. Из джуна в крепкого мидла можно вырасти за год-полтора, если выдержать темп агентства.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Польза для резюме</div>
+        <p>Огромная. Строчка «Realweb» в резюме — маркер качества для рынка. In-house рекрутеры знают, что специалисты из этого агентства привыкли работать руками на высоких скоростях, знают актуальный стек и умеют общаться со сложными заказчиками. После 2 лет здесь можно легко продать себя в продукт с заметным повышением грейда.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-hdr"><span class="section-icon">🔍</span><h2>Достоверность отзывов</h2></div>
+
+    <div class="cred-grid">
+      <div class="cred-box real">
+        <div class="cred-box-num">60%</div>
+        <div class="cred-box-label">Реальный позитив</div>
+      </div>
+      <div class="cred-box neg">
+        <div class="cred-box-num">25%</div>
+        <div class="cred-box-label">Реальный негатив</div>
+      </div>
+      <div class="cred-box susp">
+        <div class="cred-box-num">15%</div>
+        <div class="cred-box-label">Возможное HR-стимулирование</div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Признаки живых отзывов</div>
+        <p>Авторы используют профессиональный сленг, упоминают внутренние платформы (META, Garpun), конкретизируют проблемы с тендерами, аккаунтингом и спецификой питерского и московского офисов.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Оценка инфополя</div>
+        <p>На некоторых площадках профиль выглядит практически идеальным, однако на независимых агрегаторах присутствует ощутимый кластер предметного негатива. Признаков агрессивной накрутки нет, но прослеживается естественный survivor bias — позитив чаще пишут новички после успешного онбординга или сотрудники бэк-офиса.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-hdr"><span class="section-icon">📣</span><h2>Голоса сотрудников</h2></div>
+    <ul class="voices">
+      <li>
+        <span class="v-icon">➕</span>
+        <span>Плавное погружение на этапе онбординга и качественное наставничество в сложных рекламных системах.</span>
+      </li>
+      <li>
+        <span class="v-icon">➕</span>
+        <span>Очень комфортные офисы с мягкими зонами, оборудованной кухней и регулярными корпоративными мероприятиями.</span>
+      </li>
+      <li>
+        <span class="v-icon">➕</span>
+        <span>Доступ к крупным проектам и тендерам, дающим мощный буст к хард-скиллам.</span>
+      </li>
+      <li>
+        <span class="v-icon">➖</span>
+        <span>Завышенные и нереалистичные планы для отдела аккаунтинга, из-за которых систематически срезается премия.</span>
+      </li>
+      <li>
+        <span class="v-icon">➖</span>
+        <span>Неоплачиваемые дежурства на длинных выходных и праздниках, необходимость всегда быть на связи со сложными клиентами.</span>
+      </li>
+      <li>
+        <span class="v-icon">➖</span>
+        <span>Слабая работа HR-отдела с выгоранием — компания легко прощается с уставшими специалистами, отказывая в ротации.</span>
+      </li>
+      <li>
+        <span class="v-icon">➖</span>
+        <span>Непонятное и неравномерное распределение задач заболевших или уволившихся коллег на оставшуюся команду.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="score-full">
+    <div class="section-hdr"><span class="section-icon">🏆</span><h2>TrustJob Score</h2></div>
+    <div class="score-full">
+      <div class="sf-top">
+        <div class="sf-big">7.0</div>
+        <div class="sf-denom">/10</div>
+      </div>
+      <div class="sf-interp">Неплохой старт для карьеры, но придется мириться со средним фиксом и овертаймами.</div>
+
+      <div class="criteria">
+        <div class="crit">
+          <div class="crit-hdr">
+            <div>
+              <div class="crit-name">① Честность на входе</div>
+              <div class="crit-weight">вес 20%</div>
+            </div>
+            <div class="crit-score">8.5</div>
+          </div>
+          <div class="crit-bar"><div class="crit-fill" style="width:85%"></div></div>
+          <div class="crit-desc">Оффер в целом соответствует реальности. Процесс онбординга выстроен хорошо, новичков не бросают сразу под танки, а плавно погружают в проекты.</div>
+        </div>
+        <div class="crit">
+          <div class="crit-hdr">
+            <div>
+              <div class="crit-name">② Финансовая справедливость</div>
+              <div class="crit-weight">вес 30%</div>
+            </div>
+            <div class="crit-score">6.0</div>
+          </div>
+          <div class="crit-bar"><div class="crit-fill" style="width:60%"></div></div>
+          <div class="crit-desc">Зарплата полностью белая, но фиксированная часть ниже рынка. Премиальная сетка привязана к сложным KPI, которые на некоторых позициях выполнять тяжело из-за клиентской специфики.</div>
+        </div>
+        <div class="crit">
+          <div class="crit-hdr">
+            <div>
+              <div class="crit-name">③ Рабочая среда</div>
+              <div class="crit-weight">вес 30%</div>
+            </div>
+            <div class="crit-score">6.5</div>
+          </div>
+          <div class="crit-bar"><div class="crit-fill" style="width:65%"></div></div>
+          <div class="crit-desc">Отличный коллектив и топовые офисные условия разбиваются о суровые реалии агентского бизнеса: постоянные овертаймы, горящие дедлайны и риск быстрого выгорания.</div>
+        </div>
+        <div class="crit">
+          <div class="crit-hdr">
+            <div>
+              <div class="crit-name">④ Ценность для карьеры</div>
+              <div class="crit-weight">вес 20%</div>
+            </div>
+            <div class="crit-score">9.0</div>
+          </div>
+          <div class="crit-bar"><div class="crit-fill" style="width:90%"></div></div>
+          <div class="crit-desc">Мощная школа диджитала. Работа с топовыми брендами и собственным стеком технологий агентства делает специалиста крайне востребованным на рынке после увольнения.</div>
+        </div>
+      </div>
+
+      <div class="meth-toggle">
+        <button class="meth-btn" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show')">Как считается Score</button>
+        <div class="meth-content">
+          <p><strong>Формула:</strong> (① × 0.20) + (② × 0.30) + (③ × 0.30) + (④ × 0.20) × K + Confidence Bonus</p>
+          <p><strong>Базовый Score:</strong> (8.5×0.20) + (6.0×0.30) + (6.5×0.30) + (9.0×0.20) = 1.70 + 1.80 + 1.95 + 1.80 = 7.25</p>
+          <p><strong>K (коэффициент достоверности)</strong> ≈ 0.90</p>
+          <p><strong>После K:</strong> 7.25 × 0.90 = 6.525</p>
+          <p><strong>Confidence Bonus:</strong> 195 отзывов — диапазон 80–199, бонус +0.5</p>
+          <p><strong>Итог:</strong> 6.525 + 0.5 = 7.025 → <strong>7.0</strong></p>
+          <p><strong>Шкала:</strong> 8.5–10 = топ · 7–8.4 = хороший · 5.5–6.5 = средний · 4–5 = ниже среднего · 1–3.5 = проблемный</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-hdr"><span class="section-icon">🎯</span><h2>Кому идти, кому не идти</h2></div>
+    <div class="decision">
+      <div class="dec-box go">
+        <div class="dec-title">✓ Иди, если:</div>
+        <ul class="dec-list">
+          <li>Ты джун или мидл, готовый инвестировать 1,5–2 года в хардкорную прокачку навыков работы руками на энтерпрайз-бюджетах.</li>
+          <li>Тебе важна тусовка, сильный коллектив профессионалов-ровесников, классный офис и движ вокруг.</li>
+          <li>Ты планируешь в будущем перейти в крупный in-
